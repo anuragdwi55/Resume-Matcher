@@ -1,0 +1,133 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply scroll-smooth;
+  }
+
+  body {
+    @apply font-sans text-[15px] leading-relaxed text-navy-800;
+  }
+
+  ::selection {
+    @apply bg-accent-soft text-navy-900;
+  }
+}
+
+@layer components {
+  .app-shell {
+    @apply min-h-screen bg-surface;
+  }
+
+  .panel {
+    @apply rounded-md border border-surface-border bg-surface-raised shadow-card;
+  }
+
+  .panel-header {
+    @apply flex flex-wrap items-center justify-between gap-3 border-b border-surface-border px-5 py-4;
+  }
+
+  .panel-body {
+    @apply p-5;
+  }
+
+  .label-text {
+    @apply mb-1.5 block text-2xs font-semibold uppercase tracking-[0.06em] text-navy-500;
+  }
+
+  .field-input {
+    @apply w-full rounded border border-surface-border bg-white px-3 py-2.5 text-sm text-navy-900
+      outline-none transition placeholder:text-navy-300
+      focus:border-accent focus:shadow-focus;
+  }
+
+  .field-input-error {
+    @apply border-danger focus:border-danger focus:shadow-[0_0_0_3px_rgba(163,59,59,0.18)];
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded border px-3.5 py-2 text-sm font-semibold
+      transition disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-primary {
+    @apply btn border-accent bg-accent text-white hover:bg-accent-hover;
+  }
+
+  .btn-secondary {
+    @apply btn border-surface-border bg-white text-navy-800 hover:bg-navy-50;
+  }
+
+  .btn-ghost {
+    @apply btn border-transparent bg-transparent text-navy-600 hover:bg-navy-50 hover:text-navy-900;
+  }
+
+  .btn-danger {
+    @apply btn border-danger/30 bg-danger-soft text-danger-text hover:bg-danger/10;
+  }
+
+  .data-table {
+    @apply w-full border-collapse text-left text-sm;
+  }
+
+  .data-table th {
+    @apply border-b border-surface-border bg-surface-muted px-4 py-3 text-2xs font-semibold
+      uppercase tracking-[0.06em] text-navy-500;
+  }
+
+  .data-table td {
+    @apply border-b border-surface-border px-4 py-3.5 align-top text-navy-800;
+  }
+
+  .data-table tr:last-child td {
+    @apply border-b-0;
+  }
+
+  .data-table tbody tr {
+    @apply transition hover:bg-navy-50/70;
+  }
+
+  .badge {
+    @apply inline-flex items-center rounded px-2 py-0.5 text-2xs font-semibold uppercase tracking-wide;
+  }
+
+  .badge-neutral {
+    @apply badge bg-navy-100 text-navy-700;
+  }
+
+  .badge-success {
+    @apply badge bg-success-soft text-success-text;
+  }
+
+  .badge-warning {
+    @apply badge bg-warning-soft text-warning-text;
+  }
+
+  .badge-danger {
+    @apply badge bg-danger-soft text-danger-text;
+  }
+
+  .badge-info {
+    @apply badge bg-accent-soft text-accent;
+  }
+
+  .sidebar-link {
+    @apply flex items-center gap-3 rounded px-3 py-2.5 text-sm font-medium text-navy-300
+      transition hover:bg-navy-800 hover:text-white;
+  }
+
+  .sidebar-link-active {
+    @apply bg-accent text-white hover:bg-accent hover:text-white;
+  }
+
+  .auth-canvas {
+    background-color: #0c1524;
+    background-image:
+      linear-gradient(160deg, rgba(27, 94, 138, 0.35) 0%, transparent 45%),
+      linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: auto, 32px 32px, 32px 32px;
+  }
+}

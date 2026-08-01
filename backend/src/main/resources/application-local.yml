@@ -1,0 +1,33 @@
+# Local profile — no Docker/Postgres required.
+# Run: mvn spring-boot:run -Dspring-boot.run.profiles=local
+#
+# In-memory H2 avoids file-lock hangs when a previous run was suspended (Ctrl+Z)
+# or left running. Demo/skill seeders recreate data on each start.
+# For persistent Postgres demos, use the default profile instead.
+
+spring:
+  datasource:
+    url: jdbc:h2:mem:jobmatch;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+    hikari:
+      connection-timeout: 5000
+      initialization-fail-timeout: 1
+
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    database-platform: org.hibernate.dialect.H2Dialect
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+
+logging:
+  level:
+    com.jobmatch: INFO
